@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+         <loc>https://cheroit.github.io/ITMO-ACS-Backend-2026-A/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://cheroit.github.io/ITMO-ACS-Backend-2026-A/api/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://cheroit.github.io/ITMO-ACS-Backend-2026-A/architecture/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://cheroit.github.io/ITMO-ACS-Backend-2026-A/data/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://cheroit.github.io/ITMO-ACS-Backend-2026-A/postman/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://cheroit.github.io/ITMO-ACS-Backend-2026-A/run/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://cheroit.github.io/ITMO-ACS-Backend-2026-A/scenario/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+</urlset>

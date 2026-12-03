@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        <link rel="canonical" href="https://cheroit.github.io/ITMO-ACS-Backend-2026-A/data/">
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>Данные и события - Бронирование столиков</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link href="../assets/portal.css" rel="stylesheet"> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="..">Бронирование столиков</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href=".." class="nav-link">Обзор</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../architecture/" class="nav-link">Архитектура</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="./" class="nav-link active" aria-current="page">Данные и события</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../run/" class="nav-link">Запуск</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../scenario/" class="nav-link">Сценарий API</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../postman/" class="nav-link">Postman</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../api/" class="nav-link">Swagger UI</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../architecture/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../run/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="https://github.com/Cheroit/ITMO-ACS-Backend-2026-A" class="nav-link"><i class="fa-brands fa-github"></i> GitHub</a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#_1" class="nav-link">Данные и события</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#_2" class="nav-link">Пересчёт рейтинга</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="_1">Данные и события<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<p>PostgreSQL хранит пять логических баз. Каждый сервис использует свою базу и хранит UUID для ссылок на объекты соседних сервисов.</p>
+<table>
+<thead>
+<tr>
+<th>База</th>
+<th>Что хранится</th>
+<th>Связи внутри базы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>identity_db</code></td>
+<td>Пользователи, роли, хеши паролей</td>
+<td>Пользователь имеет уникальные email и телефон</td>
+</tr>
+<tr>
+<td><code>catalog_db</code></td>
+<td>Рестораны, адреса, кухни, фото, средний рейтинг и число отзывов</td>
+<td>Адрес → рестораны, ресторан → фото, рестораны ↔ кухни</td>
+</tr>
+<tr>
+<td><code>menu_db</code></td>
+<td>Категории меню и блюда</td>
+<td>Категория → блюда</td>
+</tr>
+<tr>
+<td><code>reservation_db</code></td>
+<td>Столы и бронирования</td>
+<td>Стол → бронирования</td>
+</tr>
+<tr>
+<td><code>review_db</code></td>
+<td>Оценки и комментарии</td>
+<td>Один отзыв на пару <code>restaurantId</code>, <code>userId</code> по правилам API</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-mermaid">flowchart LR
+    subgraph catalog[&quot;catalog_db&quot;]
+        l[&quot;Адрес&quot;] --&gt;|&quot;1 : N&quot;| r[&quot;Ресторан&quot;]
+        r --&gt;|&quot;1 : N&quot;| p[&quot;Фото&quot;]
+        r ---|&quot;N : M&quot;| c[&quot;Кухня&quot;]
+    end
+    subgraph menu[&quot;menu_db&quot;]
+        mc[&quot;Категория&quot;] --&gt;|&quot;1 : N&quot;| mi[&quot;Блюдо&quot;]
+    end
+    subgraph booking[&quot;reservation_db&quot;]
+        t[&quot;Стол&quot;] --&gt;|&quot;1 : N&quot;| b[&quot;Бронь&quot;]
+    end
+    r -. &quot;UUID ресторана&quot; .-&gt; mc
+    r -. &quot;UUID ресторана&quot; .-&gt; t
+</code></pre>
+<h2 id="_2">Пересчёт рейтинга<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>После создания или изменения отзыва <code>review-service</code> считает среднюю оценку и число отзывов. Он публикует событие <code>review.rating.recalculated</code> в обменник <code>restaurant.events</code>. Сообщение попадает в очередь <code>catalog.restaurant-rating</code>. Каталог читает его и записывает агрегаты в карточку ресторана.</p>
+<pre><code class="language-mermaid">flowchart LR
+    rev[&quot;Review&quot;] --&gt;|&quot;review.rating.recalculated&quot;| mq[&quot;RabbitMQ&quot;]
+    mq --&gt;|&quot;catalog.restaurant-rating&quot;| cat[&quot;Catalog&quot;]
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Поле сообщения</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>eventId</code>, <code>occurredAt</code>, <code>source</code></td>
+<td>Идентификатор, время и источник события</td>
+</tr>
+<tr>
+<td><code>restaurantId</code></td>
+<td>Какой ресторан обновлять</td>
+</tr>
+<tr>
+<td><code>avgRating</code>, <code>reviewsCount</code></td>
+<td>Средняя оценка и количество отзывов</td>
+</tr>
+</tbody>
+</table>
+<p>Проверка доставки в <a href="../postman/">сценарии Postman</a> читает <code>data.avgRating</code> и <code>data.reviewsCount</code> из каталога. Вложенная сводка <code>data.reviewsSummary</code> читается непосредственно из Review и может появиться раньше обновления каталога.</p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../assets/mermaid.min.js"></script>
+        <script src="../assets/diagrams.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>
